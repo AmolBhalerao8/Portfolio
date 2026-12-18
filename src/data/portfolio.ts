@@ -144,23 +144,6 @@ export const EXPERIENCES = [
     tech: ["LLM Workflows", "MVP Architecture", "Backend", "Automation"],
   },
   {
-    id: "zaz-labs",
-    company: "ZAZ LABS",
-    role: "Co-founder",
-    period: "2024 - 2025",
-    accent: "purple",
-    highlight: true,
-    description:
-      "Built a Manus-level multimodal AI agent with symbolic reasoning, contextual memory, and perceptual grounding.",
-    achievements: [
-      "Gemini, Groq, Deepgram, OpenAI, ElevenLabs integration",
-      "Voice, vision, and local app control",
-      "Symbolic reasoning & contextual memory systems",
-      "Multimodal orchestration at production scale",
-    ],
-    tech: ["Gemini", "Groq", "Deepgram", "OpenAI", "ElevenLabs", "Multimodal"],
-  },
-  {
     id: "chc",
     company: "Center for Healthy Communities",
     role: "Data Science Intern",
