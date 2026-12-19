@@ -18,7 +18,7 @@ export const SITE = {
     "YC-backed startup engineer. Co-founder. Multimodal AI architect.",
   bio: "I design and ship AI systems that combine reasoning, automation, multimodal intelligence, and scalable infrastructure - transforming ambitious ideas into products founders and enterprises can bet on.",
   founderStory:
-    "I started in industrial robotics at Tata Motors, learned enterprise data engineering at Infosys, then went all-in on AI - co-founding ZOL and ZAZ LABS, building for a YC-backed startup, and shipping systems that generate real revenue. I don't build demos. I build agents, voice pipelines, and MVPs that survive contact with customers.",
+    "I started in industrial robotics at Tata Motors, learned enterprise data engineering at Infosys, then went all-in on AI - co-founding ZOL, building for a YC-backed startup, and shipping systems that generate real revenue. I build agents, voice pipelines, and MVPs that survive contact with customers.",
 } as const;
 
 export const ROTATING_TITLES = [
@@ -111,7 +111,7 @@ export const EXPERIENCES = [
     company: "ZOL",
     role: "Co-founder & CTO",
     website: "https://tryzol.com",
-    period: "2025 - Present",
+    period: "Jan 2026 - Jul 2026",
     accent: "cyan",
     highlight: true,
     description:
