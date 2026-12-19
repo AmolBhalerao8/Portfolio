@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowDown, Download, Github, Linkedin, Mail, Trophy, Rocket, TrendingUp, Zap, DollarSign } from "lucide-react";
 import { SITE, CREDIBILITY_CHIPS } from "@/data/portfolio";
@@ -8,11 +7,6 @@ import { AnimatedRoleTitle } from "./animated-role-title";
 import { HeroPortrait } from "./hero-portrait";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { scrollToSection } from "@/lib/scroll";
-
-const HeroScene = dynamic(
-  () => import("@/components/three/hero-scene").then((m) => m.HeroScene),
-  { ssr: false, loading: () => <div className="absolute inset-0 bg-[#030303]" /> }
-);
 
 const CHIP_ICONS = {
   trophy: Trophy,
@@ -25,7 +19,6 @@ const CHIP_ICONS = {
 export function HeroSection() {
   return (
     <section id="hero" className="relative min-h-screen flex flex-col overflow-hidden">
-      <HeroScene />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#030303]/40 to-[#030303] pointer-events-none" />
 
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center section-padding pt-28 pb-16">

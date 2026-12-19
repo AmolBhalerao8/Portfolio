@@ -9,9 +9,9 @@ export const SITE = {
   profileImage: "/profile.jpg",
   aiHeroImage: "/ai-hero-portrait.png",
   /** Premium AI-generated hero portrait (default) */
-  useAiHeroImage: true,
+  useAiHeroImage: false,
   /** Set true + add profile.jpg to use your real photo instead */
-  useProfilePhoto: false,
+  useProfilePhoto: true,
   tagline:
     "Building intelligent systems that merge AI, automation, voice, vision, and real-world execution.",
   secondaryLine:

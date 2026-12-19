@@ -210,10 +210,15 @@ export function HeroPortrait() {
 
   const glowX = useTransform(mouseX, (v) => `calc(${v}% - 80px)`);
   const glowY = useTransform(mouseY, (v) => `calc(${v}% - 80px)`);
+  const glow2X = useTransform(mouseX, (v) => `calc(${v}% - 48px)`);
+  const glow2Y = useTransform(mouseY, (v) => `calc(${v}% - 48px)`);
+  const glow2Opacity = useTransform(isHovering, [0, 1], [0, 0.8]);
+  const haloOpacity = useTransform(isHovering, [0, 1], [0.4, 0.75]);
 
   const borderGlow = useMotionTemplate`radial-gradient(circle 180px at ${mouseX}% ${mouseY}%, rgba(99,102,241,0.55), rgba(168,85,247,0.2) 40%, transparent 70%)`;
 
   const spotlight = useMotionTemplate`radial-gradient(circle 160px at ${mouseX}% ${mouseY}%, rgba(255,255,255,0.14), transparent 65%)`;
+  const photoSpotlight = useMotionTemplate`radial-gradient(circle 180px at ${mouseX}% ${mouseY}%, rgba(99,102,241,0.25), transparent 65%)`;
 
   useEffect(() => {
     if (!SITE.useProfilePhoto) {
@@ -265,9 +270,9 @@ export function HeroPortrait() {
       <motion.div
         className="absolute w-32 h-32 rounded-full bg-cyan-400/30 blur-[48px] pointer-events-none z-0"
         style={{
-          left: useTransform(mouseX, (v) => `calc(${v}% - 48px)`),
-          top: useTransform(mouseY, (v) => `calc(${v}% - 48px)`),
-          opacity: useTransform(isHovering, [0, 1], [0, 0.8]),
+          left: glow2X,
+          top: glow2Y,
+          opacity: glow2Opacity,
         }}
       />
 
@@ -275,7 +280,7 @@ export function HeroPortrait() {
       <motion.div
         className="absolute -inset-4 rounded-[32px] bg-gradient-to-br from-indigo-500/20 via-purple-500/10 to-cyan-400/15 blur-2xl pointer-events-none"
         animate={{ scale: [0.98, 1.02, 0.98] }}
-        style={{ opacity: useTransform(isHovering, [0, 1], [0.4, 0.75]) }}
+        style={{ opacity: haloOpacity }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
       />
 
@@ -297,15 +302,24 @@ export function HeroPortrait() {
                 src={SITE.profileImage}
                 alt={SITE.name}
                 fill
-                className="object-cover object-top"
+                className="object-cover object-[center_20%]"
                 priority
                 sizes="(max-width: 768px) 340px, 380px"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#030303]/70 via-[#030303]/10 to-indigo-900/10" />
               <motion.div
+                className="absolute inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent z-10"
+                animate={{ top: ["12%", "88%", "12%"] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              />
+              <div className="absolute top-3 left-3 w-4 h-4 border-t border-l border-cyan-400/50 z-10" />
+              <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-cyan-400/50 z-10" />
+              <div className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-indigo-400/50 z-10" />
+              <div className="absolute bottom-3 right-3 w-4 h-4 border-b border-r border-indigo-400/50 z-10" />
+              <motion.div
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                  background: useMotionTemplate`radial-gradient(circle 180px at ${mouseX}% ${mouseY}%, rgba(99,102,241,0.25), transparent 65%)`,
+                  background: photoSpotlight,
                   opacity: isHovering,
                 }}
               />
